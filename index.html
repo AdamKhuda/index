@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Borang Tempahan Alatan Sukan SKTD2</title>
+    <!-- Memuatkan Tailwind CSS CDN untuk styling moden dan responsif -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Tetapkan font dan pastikan elemen utama berada di tengah */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8F8F8; /* Latar belakang putih kelabu lembut */
+        }
+        /* Style custom untuk item senarai alatan */
+        .alatan-item {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 1rem;
+            align-items: center;
+        }
+        /* Animasi ringkas untuk notifikasi */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Gaya Khusus untuk Header: Biru dengan jalur Merah */
+        .school-header {
+            /* Gradient Biru lembut sebagai latar belakang */
+            background-image: linear-gradient(to right, #eff6ff, #dbeafe); /* Biru lembut */
+            /* Jalur atas dan bawah Merah yang menonjol */
+            border-top: 4px solid #ef4444; /* Jalur Merah (Merah 500) */
+            border-bottom: 4px solid #ef4444; /* Jalur Merah (Merah 500) */
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <!-- Kontena Notifikasi Kustom (Menggantikan alert()) -->
+    <div id="notification-container" class="fixed top-0 left-1/2 -translate-x-1/2 p-4 z-50 transition-all duration-300">
+        <!-- Notifikasi akan muncul di sini -->
+    </div>
+
+    <!-- Header Sekolah -->
+    <!-- Padding vertikal dikurangkan (py-5) untuk menjadikannya lebih padat -->
+    <header class="text-center mb-8 py-5 px-4 rounded-xl school-header">
+        <!-- Logo Sekolah (W-40 dikekalkan) -->
+        <!-- Margin bawah dikurangkan kepada mb-2 -->
+        <img src="https://i.postimg.cc/2ShMmKHR/Logo-Sekolah-bground-removed.png" 
+             alt="Logo Sekolah Kebangsaan Taman Daya 2" 
+             class="w-40 h-40 mx-auto mb-2 object-contain"
+             onerror="this.onerror=null; this.src='https://placehold.co/160x160/FFFFFF/2b3e50?text=Logo';"
+        >
+        <!-- Nama Sekolah -->
+        <!-- Margin atas dikurangkan kepada mt-1 -->
+        <h1 class="text-xl md:text-2xl font-extrabold text-blue-800 tracking-tight mt-1">
+            SEKOLAH KEBANGSAAN TAMAN DAYA 2
+        </h1>
+        <!-- Nama Borang -->
+        <!-- Margin atas dikurangkan sedikit (mt-0.5) -->
+        <h2 class="text-lg md:text-xl font-semibold text-red-700 mt-0.5">
+            BORANG TEMPAHAN ALATAN SUKAN
+        </h2>
+    </header>
+
+    <!-- Borang Utama -->
+    <form id="borangTempahan" class="bg-white p-6 md:p-10 rounded-xl shadow-2xl max-w-xl mx-auto border-4 border-red-100">
+        
+        <!-- Maklumat Peminjam -->
+        <h3 class="text-lg font-bold text-blue-800 mb-4 border-b pb-2 border-dashed border-red-300">Maklumat Peminjam</h3>
+        
+        <div class="space-y-4">
+            <div>
+                <label for="nama" class="block text-sm font-medium text-gray-700 mb-1">Nama Peminjam:</label>
+                <input type="text" id="nama" required 
+                       class="w-full p-3 border-2 border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition duration-150" 
+                       placeholder="Contoh: En. Ali bin Abu"
+                />
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label for="tarikh" class="block text-sm font-medium text-gray-700 mb-1">Tarikh Guna:</label>
+                    <input type="date" id="tarikh" required 
+                           class="w-full p-3 border-2 border-gray-300 rounded-lg focus:ring-red-500 focus:border-red-500 transition duration-150" 
+                    />
+                </div>
+                <div>
+                    <label for="masa" class="block text-sm font-medium text-gray-700 mb-1">Masa Guna:</label>
+                    <input type="time" id="masa" required 
+                           class="w-full p-3 border-2 border-gray-300 rounded-lg focus:ring-red-500 focus:border-red-500 transition duration-150" 
+                    />
+                </div>
+            </div>
+
+            <div>
+                <label for="kelas" class="block text-sm font-medium text-gray-700 mb-1">Kelas / Unit (jika ada):</label>
+                <input type="text" id="kelas" required 
+                       class="w-full p-3 border-2 border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition duration-150" 
+                       placeholder="Contoh: 5 Mawar atau Unit Beruniform"
+                />
+            </div>
+        </div>
+        
+        <!-- Senarai Alatan -->
+        <h3 class="text-lg font-bold text-blue-800 mt-6 mb-4 border-b pb-2 border-dashed border-red-300">Senarai Alatan Ditempah</h3>
+        
+        <div id="senaraiAlatan" class="space-y-3">
+            <!-- Alatan akan dimuatkan di sini oleh JS -->
+            <p class="text-gray-500 italic">Memuatkan senarai alatan...</p>
+        </div>
+
+        <!-- Butang Hantar -->
+        <button type="submit" id="submitBtn" 
+                class="mt-8 bg-blue-600 text-white font-bold py-3 px-4 rounded-xl hover:bg-red-600 transition duration-300 shadow-md hover:shadow-lg focus:outline-none focus:ring-4 focus:ring-blue-300 w-full disabled:bg-gray-400"
+        >
+            Hantar Tempahan
+        </button>
+
+        <p id="loadingText" class="text-center text-sm text-red-500 mt-4 hidden">Sila tunggu, sedang memproses...</p>
+    </form>
+
+
+    <script>
+        // ⚠️ PASTIKAN URL INI BETUL (URL deployment Apps Script Anda)
+        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxnOb-eGrFJiE4yb-HwkpyeEeZktYkaZS-QeeriVqroiotNW-zJ3earwQTh_mS0iA7FHg/exec"; 
+
+        /**
+         * Fungsi untuk memaparkan notifikasi kustom (menggantikan alert()).
+         * @param {string} message - Mesej yang hendak dipaparkan.
+         * @param {string} type - Jenis notifikasi ('success' atau 'error').
+         */
+        function showNotification(message, type) {
+            const container = document.getElementById('notification-container');
+            const color = type === 'success' ? 'bg-green-500' : 'bg-red-500';
+            const icon = type === 'success' ? '✅' : '❌';
+            
+            const notification = document.createElement('div');
+            notification.className = `${color} text-white px-6 py-3 rounded-lg shadow-xl font-semibold opacity-0 transition-all duration-500 mb-2`;
+            notification.style.animation = 'fadeIn 0.5s ease-out forwards';
+            notification.innerHTML = `${icon} ${message}`;
+            
+            container.appendChild(notification);
+            
+            // Hilangkan notifikasi selepas 5 saat
+            setTimeout(() => {
+                notification.style.opacity = '0';
+                notification.style.transform = 'translateY(-20px)';
+                setTimeout(() => notification.remove(), 500);
+            }, 5000);
+        }
+
+        // ✅ Auto-load senarai alatan dari Google Sheet
+        async function loadAlatan() {
+            const container = document.getElementById("senaraiAlatan");
+            container.innerHTML = '<p class="text-gray-500 italic">Memuatkan senarai alatan...</p>';
+            
+            try {
+                const res = await fetch(SCRIPT_URL + "?get=alatan");
+                if (!res.ok) throw new Error('Ralat API');
+                
+                const data = await res.json();
+                
+                if (data.length === 0) {
+                     container.innerHTML = '<p class="text-red-500 font-medium">⚠️ Tiada alatan ditemui dalam sheet "Senarai Alatan".</p>';
+                     document.getElementById("submitBtn").disabled = true;
+                     return;
+                }
+
+                container.innerHTML = "";
+                data.forEach(item => {
+                    // Pastikan item bukan string kosong
+                    if (item.trim()) {
+                        const div = document.createElement("div");
+                        div.className = "alatan-item p-2 rounded-lg hover:bg-red-50/50 transition-colors duration-150 border border-gray-200";
+                        div.innerHTML = `
+                            <label class="font-medium text-gray-800">${item.trim()}</label>
+                            <input type="number" min="0" value="0" placeholder="0" id="${item.trim()}" 
+                                   class="p-2 border-2 border-red-300 rounded-lg text-center w-full focus:ring-red-500 focus:border-red-500 transition duration-150"
+                            >
+                        `;
+                        container.appendChild(div);
+                    }
+                });
+
+                document.getElementById("submitBtn").disabled = false;
+                
+            } catch (e) {
+                container.innerHTML = '<p class="text-red-600 font-bold">❌ Gagal muat senarai alatan. Semak Logs Apps Script.</p>';
+                document.getElementById("submitBtn").disabled = true;
+                showNotification("Gagal memuatkan senarai alatan.", "error");
+            }
+        }
+
+        // ✅ Submit data
+        document.getElementById("borangTempahan").addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const submitBtn = document.getElementById("submitBtn");
+            const loadingText = document.getElementById("loadingText");
+            
+            submitBtn.disabled = true;
+            loadingText.classList.remove('hidden');
+
+            const alatanInputs = document.querySelectorAll("#senaraiAlatan input");
+            const alatan = {};
+            let isAnyAlatanSelected = false;
+            
+            // Kumpulkan alatan yang mempunyai nilai > 0
+            alatanInputs.forEach(input => {
+                const value = parseInt(input.value, 10);
+                if (value && value > 0) {
+                    alatan[input.id] = value;
+                    isAnyAlatanSelected = true;
+                }
+            });
+
+            if (!isAnyAlatanSelected) {
+                showNotification("Sila pilih sekurang-kurangnya satu alatan.", "error");
+                submitBtn.disabled = false;
+                loadingText.classList.add('hidden');
+                return;
+            }
+
+            const data = {
+                nama: document.getElementById("nama").value.trim(),
+                tarikh: document.getElementById("tarikh").value,
+                masa: document.getElementById("masa").value,
+                kelas: document.getElementById("kelas").value.trim(),
+                alatan: alatan
+            };
+
+            try {
+                const response = await fetch(SCRIPT_URL, {
+                    method: "POST",
+                    headers: {
+                        'Content-Type': 'text/plain' // Penting untuk Apps Script doPost
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                if (response.ok) {
+                    showNotification("Tempahan berjaya dihantar! Sila tunggu pengesahan.", "success");
+                    e.target.reset(); // Kosongkan borang selepas berjaya
+                    loadAlatan(); // Muat semula alatan untuk set semula nilai input
+                } else {
+                    const errorText = await response.text();
+                    showNotification(`Gagal hantar. Ralat Server: ${errorText.substring(0, 50)}...`, "error");
+                }
+            } catch (error) {
+                showNotification("Ralat sambungan. Pastikan Apps Script Web App aktif.", "error");
+            } finally {
+                submitBtn.disabled = false;
+                loadingText.classList.add('hidden');
+            }
+        });
+
+        // Muatkan senarai alatan apabila laman dimuatkan
+        loadAlatan();
+    </script>
+</body>
+</html>
